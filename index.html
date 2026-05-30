@@ -50,22 +50,6 @@ fetch('https://sheetdb.io/api/v1/kydlze71weyu1')
             editingWargaIndex: null
         };
 
-        function saveToStorage() {
-            localStorage.setItem('rwDigitalState', JSON.stringify(state));
-        }
-
-        function isPaid(name, category) {
-            const currentMonth = new Date().getMonth();
-            const currentYear = new Date().getFullYear();
-            return state.transactions.some(t => 
-                t.name === name && 
-                t.type === 'IN' &&
-                t.category === category &&
-                new Date(t.date).getMonth() === currentMonth &&
-                new Date(t.date).getFullYear() === currentYear
-            );
-        }
-
         function saveWarga() {
             const name = document.getElementById('formName').value;
             const nik = document.getElementById('formNik').value;
